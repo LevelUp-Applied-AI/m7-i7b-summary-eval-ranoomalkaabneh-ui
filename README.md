@@ -16,13 +16,26 @@ The first call to `pipeline("summarization", ...)` downloads the model. Plan ~3 
 ## What you will produce
 
 Committed:
-- `summarize.py` — your implementation
-- Updated `README.md` — 1–2 paragraphs documenting model id, corpus version, re-run command (this section is the template; replace it)
-- `summary_predictions.csv` — 120 rows with reference, predicted, and per-summary ROUGE
-- `summary_metrics.json` — aggregate ROUGE-1/2/L F1
-- `integrated-evaluation-report.md` — six-section integrated report (the M7 deliverable). Includes an optional Section 7 (Challenge Extensions) for learners completing challenge tiers — see the integration's learner guide.
+-## Summarization Evaluation
 
-**No model file** — pre-trained model loads from Hugging Face Hub at runtime.
+This project uses the Hugging Face summarization model
+`sshleifer/distilbart-cnn-6-6`, a distilled BART encoder-decoder
+model fine-tuned for abstractive text summarization tasks.
+
+The evaluation corpus contains 120 technology and entertainment
+news articles from Module 6. Reference summaries are stored in:
+
+`data/tech_news_summaries_reference.csv`
+
+The summarization pipeline generates predicted summaries and computes
+ROUGE-1, ROUGE-2, and ROUGE-L evaluation metrics against the
+reference summaries.
+
+To rerun the summarization evaluation:
+
+```bash
+python summarize.py
+```
 
 ## Data
 
